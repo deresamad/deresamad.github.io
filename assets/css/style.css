@@ -1412,3 +1412,8 @@ section h2::after, .section h2::after { transform-origin: center; animation: lin
 body.cursor-on #cursor-glow { opacity: 1; }
 @media (hover: none) { #cursor-glow { display: none; } }
 .project-buttons .btn{display:flex;align-items:center;justify-content:center;padding:12px 16px}
+
+.project-card:nth-child(-n+2){border-color:rgba(6,182,212,.1)}
+.project-card:nth-child(-n+2)::before{transform:scaleX(0)}
+.project-card:nth-child(-n+2):hover::before{transform:scaleX(1)}
+.project-buttons.four{display:grid;grid-template-columns:1fr 1fr}
