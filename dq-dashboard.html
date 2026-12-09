@@ -4,82 +4,132 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fresh Mart Retail | Data Quality Dashboard</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0F172A;--ink:#1E293B;--mute:#64748B;--line:#E2E8F0;--canvas:#EEF2F7;--card:#fff;--teal:#06B6D4;--blue:#3B82F6;--violet:#8B5CF6;--red:#DC2626;--amber:#D97706;--green:#16A34A;--hd:'Sora','Segoe UI',sans-serif;--bd:'Manrope','Segoe UI',sans-serif}
+:root{--bar:#252423;--ink:#252423;--mute:#605E5C;--line:#E1DFDD;--bg:#F3F2F1;--yel:#F2C811;--teal:#01B8AA;--red:#FD625E;--navy:#374649;--sky:#8AD4EB;--org:#FE9666;--pur:#A66999;--font:'Segoe UI','Segoe UI Web',-apple-system,BlinkMacSystemFont,Roboto,'Helvetica Neue',Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--bd);background:var(--canvas);color:var(--ink);min-height:100vh}
-.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
-aside{background:var(--navy);color:#fff;padding:22px 18px;position:sticky;top:0;height:100vh;overflow:auto}
-aside h1{font:700 1.05rem/1.3 var(--hd);margin-bottom:4px}
-aside .sub{font-size:.75rem;color:#94A3B8;margin-bottom:26px}
-aside h2{font:700 .7rem var(--bd);letter-spacing:.08em;color:#94A3B8;margin:18px 0 8px;text-transform:uppercase}
-.slicer{display:flex;flex-direction:column;gap:6px}
-.slicer button{background:#1E293B;border:1px solid #334155;color:#E2E8F0;font:600 .82rem var(--bd);padding:8px 12px;border-radius:8px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;transition:.2s}
-.slicer button:hover{border-color:var(--teal)}
-.slicer button.on{background:linear-gradient(135deg,#0E7490,#2563EB);border-color:transparent;color:#fff}
-.slicer button span{opacity:.7;font-weight:500}
-.back{display:inline-block;margin-top:26px;color:#67E8F9;font-size:.8rem;text-decoration:none}
-main{padding:22px 26px 40px}
-.top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px;flex-wrap:wrap;gap:8px}
-.top h2{font:800 1.5rem var(--hd);color:var(--navy)}
-.top p{font-size:.8rem;color:var(--mute)}
-.tag{font-size:.72rem;font-weight:700;color:#92400E;background:#FEF3C7;border:1px solid #FCD34D;padding:4px 10px;border-radius:999px}
-.grid{display:grid;gap:16px}
-.kpis{grid-template-columns:repeat(4,1fr);margin-bottom:16px}
-.card{background:var(--card);border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(15,23,42,.08),0 8px 24px rgba(15,23,42,.04);border-top:3px solid transparent;opacity:0;transform:translateY(14px);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}
-@keyframes up{to{opacity:1;transform:none}}
-.card h3{font:700 .8rem var(--bd);color:var(--mute);margin-bottom:10px;letter-spacing:.02em}
-.kpi .v{font:800 2.1rem var(--hd);color:var(--navy);line-height:1.1}
-.kpi .n{font-size:.76rem;color:var(--mute);margin-top:4px}
-.kpi.c1{border-top-color:var(--teal)}.kpi.c2{border-top-color:var(--red)}.kpi.c3{border-top-color:var(--amber)}.kpi.c4{border-top-color:var(--violet)}
-.row{grid-template-columns:1.35fr 1fr;margin-bottom:16px}
-.row2{grid-template-columns:1fr 1fr;margin-bottom:16px}
-svg text{font-family:var(--bd)}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.74rem;color:var(--mute);margin-top:8px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-table{width:100%;border-collapse:collapse;font-size:.8rem}
-th{text-align:left;font-weight:700;color:var(--mute);padding:6px 8px;border-bottom:1px solid var(--line)}
-td{padding:7px 8px;border-bottom:1px solid #F1F5F9}
-.pill{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px}
-.pill.High{background:#FEE2E2;color:#B91C1C}.pill.Medium{background:#FEF3C7;color:#B45309}
-.scroll{max-height:300px;overflow:auto}
-.tip{position:fixed;pointer-events:none;background:var(--navy);color:#fff;font-size:.74rem;padding:6px 10px;border-radius:6px;opacity:0;transition:opacity .15s;z-index:9;white-space:nowrap}
-@media(max-width:1000px){.app{grid-template-columns:1fr}aside{position:static;height:auto}.slicer{flex-direction:row;flex-wrap:wrap}.kpis{grid-template-columns:1fr 1fr}.row,.row2{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.card{animation:none;opacity:1;transform:none}}
+html,body{height:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:13px;display:flex;flex-direction:column;overflow:hidden}
+.topbar{background:var(--bar);color:#fff;height:48px;display:flex;align-items:center;padding:0 14px;gap:14px;flex:none}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.logo svg{display:block}
+.crumb{color:#C8C6C4;font-size:13px}.crumb b{color:#fff;font-weight:600}
+.topbar .sp{flex:1}
+.topbar .ic{width:28px;height:28px;border-radius:50%;background:#3B3A39;display:grid;place-items:center;font-size:11px}
+.actions{background:#fff;border-bottom:1px solid var(--line);height:40px;display:flex;align-items:center;padding:0 12px;gap:4px;flex:none}
+.actions button{background:none;border:0;font:13px var(--font);color:var(--ink);padding:6px 10px;border-radius:3px;cursor:pointer}
+.actions button:hover{background:#F3F2F1}
+.actions .div{width:1px;height:18px;background:var(--line);margin:0 6px}
+.work{flex:1;display:flex;min-height:0}
+.canvas{flex:1;overflow:auto;padding:16px 20px}
+.page{max-width:1240px;margin:0 auto;display:none}
+.page.on{display:block}
+.hdr{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--yel);padding:10px 16px;margin-bottom:10px}
+.hdr h1{font:600 20px var(--font);color:var(--ink)}.hdr p{color:var(--mute);font-size:12px}
+.hdr .sp{flex:1}
+.slicers{display:flex;gap:8px;flex-wrap:wrap}
+.dd{position:relative}
+.dd label{display:block;font-size:11px;color:var(--mute);margin-bottom:2px}
+.dd select{font:13px var(--font);border:1px solid #8A8886;background:#fff;padding:5px 26px 5px 8px;min-width:150px;height:30px;cursor:pointer}
+.vis{background:#fff;border:1px solid var(--line);padding:10px 14px 12px;position:relative;min-width:0}
+.vis h3{font:600 13px var(--font);color:var(--ink);margin-bottom:8px}
+.vis .tools{position:absolute;right:8px;top:6px;display:none;gap:8px;color:#605E5C;font-size:13px;background:#fff}
+.vis:hover .tools{display:flex}
+.g{display:grid;gap:10px;margin-bottom:10px}
+.cards{grid-template-columns:repeat(5,1fr)}
+.card .lbl{font-size:12px;color:var(--mute)}
+.card .val{font:600 36px var(--font);color:var(--ink);line-height:1.15;margin:2px 0}
+.card .sub{font-size:11.5px}
+.bad{color:#C4314B}.warn{color:#9D6700}.ok{color:#107C10}
+.row1{grid-template-columns:1.5fr 1fr 1fr}
+.row2{grid-template-columns:1.2fr 1fr}
+svg text{font-family:var(--font)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:#fff;text-align:left;font-weight:600;padding:5px 8px;border-bottom:2px solid var(--ink);position:sticky;top:0}
+td{padding:5px 8px;border-bottom:1px solid #EDEBE9}
+tr:nth-child(even) td{background:#FAF9F8}
+.sc{max-height:420px;overflow:auto}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.filters{width:240px;background:#fff;border-left:1px solid var(--line);padding:12px;overflow:auto;flex:none}
+.filters h2{font:600 14px var(--font);margin-bottom:10px}
+.filters .f{border-bottom:1px solid var(--line);padding:10px 0}
+.filters .f b{display:block;font-size:12px;margin-bottom:4px}
+.filters .f span{color:var(--mute);font-size:12px}
+.clear{margin-top:12px;background:var(--yel);border:0;padding:6px 12px;font:600 12px var(--font);cursor:pointer}
+.tabs{background:#fff;border-top:1px solid var(--line);height:36px;display:flex;align-items:flex-end;padding:0 8px;gap:2px;flex:none}
+.tabs button{background:#F3F2F1;border:1px solid var(--line);border-bottom:0;font:13px var(--font);padding:7px 16px;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:#fff;font-weight:600;border-top:3px solid var(--yel);padding-top:5px;box-shadow:0 1px 0 #fff}
+.tabs .sp{flex:1}.tabs .z{align-self:center;color:var(--mute);font-size:12px;padding:0 8px}
+.foot{font-size:11px;color:var(--mute);margin-top:6px}
+.tip{position:fixed;pointer-events:none;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:12px;padding:6px 10px;opacity:0;z-index:9;white-space:nowrap}
+.back{color:#fff;text-decoration:none;font-size:12px;border:1px solid #605E5C;padding:4px 10px;border-radius:3px}
+@media(max-width:1000px){.filters{display:none}.cards{grid-template-columns:1fr 1fr}.row1,.row2{grid-template-columns:1fr}.hdr{flex-wrap:wrap}.actions{overflow:auto}}
 </style>
 </head>
 <body>
-<div class="app">
-<aside>
-  <h1>Fresh Mart Retail</h1>
-  <div class="sub">Data Quality Dashboard</div>
-  <h2>Dataset</h2>
-  <div class="slicer" id="slicer"></div>
-  <h2>Severity</h2>
-  <div class="slicer" id="sev"></div>
+<div class="topbar">
+  <div class="logo"><svg width="22" height="22" viewBox="0 0 22 22"><rect x="2" y="9" width="5" height="11" fill="#F2C811"/><rect x="9" y="5" width="5" height="15" fill="#F2C811" opacity=".85"/><rect x="16" y="1" width="5" height="19" fill="#F2C811" opacity=".7"/></svg>Power BI</div>
+  <div class="crumb">Fresh Mart Retail &nbsp;&rsaquo;&nbsp; <b>Data Quality Dashboard</b></div>
+  <div class="sp"></div>
   <a class="back" href="index.html#projects">Back to portfolio</a>
-</aside>
-<main>
-  <div class="top">
-    <div><h2>Data Quality Scorecard</h2><p>Prepared by Samad Dere | Based on the Fresh Mart Retail Data Quality Assessment & Improvement Plan</p></div>
-    <span class="tag">Illustrative baseline KPI values</span>
-  </div>
-  <div class="grid kpis" id="kpis"></div>
-  <div class="grid row">
-    <div class="card" style="animation-delay:.1s"><h3>KPI performance: current vs target</h3><div id="bullet"></div><div class="legend"><span><i style="background:#0F172A"></i>Target</span><span><i style="background:#DC2626"></i>Red: well below target</span><span><i style="background:#D97706"></i>Amber: close to target</span></div></div>
-    <div class="card" style="animation-delay:.2s"><h3>Findings by dimension</h3><div id="dims"></div><div class="legend"><span><i style="background:#DC2626"></i>High</span><span><i style="background:#F59E0B"></i>Medium</span></div></div>
-  </div>
-  <div class="grid row2">
-    <div class="card" style="animation-delay:.3s"><h3>Heatmap: dataset by dimension (click a cell to filter)</h3><div id="heat"></div></div>
-    <div class="card" style="animation-delay:.4s"><h3>Findings</h3><div class="scroll"><table><thead><tr><th>Dataset</th><th>Dimension</th><th>Issue</th><th>Severity</th></tr></thead><tbody id="rows"></tbody></table></div></div>
-  </div>
-  <div class="card" style="animation-delay:.5s"><h3>Improvement roadmap (weeks)</h3><div id="gantt"></div></div>
-</main>
+  <div class="ic">SD</div>
 </div>
+<div class="actions">
+  <button>File</button><button>Export</button><button>Share</button><div class="div"></div><button>Chat in Teams</button><button>Get insights</button><button>Subscribe to report</button><div class="div"></div><button>Edit</button><button>Reset to default</button><button>Focus mode</button>
+</div>
+<div class="work">
+<div class="canvas">
+
+<!-- PAGE 1 -->
+<section class="page on" id="p0">
+  <div class="hdr"><div><h1>Fresh Mart Retail: Data Quality Overview</h1><p>Customer, product, supplier and inventory data | Prepared by Samad Dere</p></div><div class="sp"></div><div class="slicers" data-slicers></div></div>
+  <div class="g cards" id="cards"></div>
+  <div class="g row1">
+    <div class="vis"><h3>KPI score vs target (%)</h3><div class="tools"><span>&#9663;</span><span>&#9974;</span><span>&middot;&middot;&middot;</span></div><div id="bullet"></div></div>
+    <div class="vis"><h3>Overall data quality score</h3><div class="tools"><span>&middot;&middot;&middot;</span></div><div id="gauge"></div></div>
+    <div class="vis"><h3>Findings by severity</h3><div class="tools"><span>&middot;&middot;&middot;</span></div><div id="donut"></div></div>
+  </div>
+  <div class="g row2">
+    <div class="vis"><h3>Findings by dimension</h3><div id="dims0"></div></div>
+    <div class="vis"><h3>Findings by dataset</h3><div id="dsbar0"></div></div>
+  </div>
+  <div class="foot">KPI baseline values are taken from the data quality assessment plan for the Fresh Mart sample dataset. Findings counts come from the assessment of that data.</div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="p1">
+  <div class="hdr"><div><h1>Quality Dimensions</h1><p>Where the findings sit across datasets and quality dimensions</p></div><div class="sp"></div><div class="slicers" data-slicers></div></div>
+  <div class="g row2">
+    <div class="vis"><h3>Findings by dimension and severity</h3><div id="dims"></div></div>
+    <div class="vis"><h3>Findings by dataset</h3><div id="dsbar"></div></div>
+  </div>
+  <div class="vis"><h3>Matrix: dataset by dimension (click a cell to cross-filter)</h3><div id="heat"></div></div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="p2">
+  <div class="hdr"><div><h1>Issue Detail</h1><p>Every finding from the assessment, filtered by the selections</p></div><div class="sp"></div><div class="slicers" data-slicers></div></div>
+  <div class="vis"><h3>Findings</h3><div class="sc"><table><thead><tr><th>Dataset</th><th>Dimension</th><th>Issue</th><th>Severity</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="p3">
+  <div class="hdr"><div><h1>Improvement Plan</h1><p>Six phases from assessment to ongoing monitoring</p></div></div>
+  <div class="vis" style="margin-bottom:10px"><h3>Roadmap (weeks)</h3><div id="gantt"></div></div>
+  <div class="vis"><h3>Phase owners</h3><table><thead><tr><th>Phase</th><th>Activities</th><th>Owner</th><th>Timeline</th></tr></thead><tbody id="plan"></tbody></table></div>
+</section>
+</div>
+
+<aside class="filters">
+  <h2>Filters</h2>
+  <div class="f"><b>Dataset</b><span id="f1">All</span></div>
+  <div class="f"><b>Dimension</b><span id="f2">All</span></div>
+  <div class="f"><b>Severity</b><span id="f3">All</span></div>
+  <button class="clear" onclick="resetF()">Clear all filters</button>
+</aside>
+</div>
+<div class="tabs" id="tabs"></div>
 <div class="tip" id="tip"></div>
+
 <script>
 const D=[
 ['Accuracy','Customer','Email "jane@email" is invalid','High'],['Accuracy','Customer','Phone number "079999" is incomplete','High'],['Accuracy','Product','Coca-Cola represented differently (Coca Cola, Coke, Cola Can)','High'],['Accuracy','Product','Price inconsistency (1.50 vs 1.60)','High'],['Accuracy','Supplier','Supplier names inconsistent (ABC Foods Ltd vs ABC Food Limited)','Medium'],['Accuracy','Inventory','Website stock differs significantly from physical stock','High'],
@@ -88,71 +138,90 @@ const D=[
 ['Validity','Customer','Invalid email format','High'],['Validity','Customer','Invalid phone number length','High'],['Validity','Supplier','Contract expiry missing','High'],['Validity','Product','No standard naming convention','Medium'],['Validity','Inventory','Website stock exceeds physical stock','High'],
 ['Uniqueness','Customer','Jane Brown duplicated','High'],['Uniqueness','Customer','David White duplicated','High'],['Uniqueness','Customer','Duplicate Loyalty ID L2001','High'],['Uniqueness','Supplier','ABC Foods duplicated','High'],['Uniqueness','Product','Same product stored under different names','High'],
 ['Timeliness','Supplier','Contract expired on 01/01/2020','High'],['Timeliness','Inventory','Website stock not updated from warehouse','High'],['Timeliness','Executive Reports','Reports generated from outdated information','High']].map(r=>({dim:r[0],ds:r[1],issue:r[2],sev:r[3]}));
-const KPI=[['Completeness',90,99],['Accuracy',85,98],['Validity',87,99],['Consistency',82,98],['Uniqueness',80,99],['Timeliness',84,98],['Supplier Compliance',67,100],['Inventory Accuracy',88,99],['Product Standardisation',75,99],['DQ Issues Resolved',70,95]];
-const PH=[['Assessment',1,2],['Governance',2,4],['Cleansing',4,8],['Validation',6,10],['Master Data Mgmt',8,12],['Monitoring',10,16]];
+const KPI=[['Completeness',90,99,'R'],['Accuracy',85,98,'R'],['Validity',87,99,'R'],['Consistency',82,98,'R'],['Uniqueness',80,99,'R'],['Timeliness',84,98,'R'],['Supplier Compliance',67,100,'R'],['Inventory Accuracy',88,99,'A'],['Product Standardisation',75,99,'R'],['DQ Issues Resolved',70,95,'A']];
+const PLAN=[['Assessment','Profile data, identify defects and establish baseline KPIs','Data Quality Team',1,2],['Governance','Define data owners, stewards, policies and standards','Chief Data Officer / Data Governance Council',2,4],['Cleansing','Remove duplicates, standardise products, correct invalid emails and complete missing supplier information','Data Stewards',4,8],['Validation','Implement automated business validation rules at data entry and integration points','IT & Data Engineering',6,10],['Master Data Management','Create a single source of truth for customer, product, supplier and inventory data','MDM Team',8,12],['Monitoring','Deploy dashboards, monitor KPIs, run monthly quality reviews and track issue resolution','Data Quality Manager',10,16]];
 const DIMS=['Accuracy','Completeness','Consistency','Validity','Uniqueness','Timeliness'];
 const DS=['Customer','Product','Supplier','Inventory','Executive Reports'];
-const st={ds:'All',sev:'All',dim:null};
+const C={High:'#FD625E',Medium:'#F2C811',R:'#FD625E',A:'#FE9666',teal:'#01B8AA',navy:'#374649'};
+const st={ds:'All',dim:'All',sev:'All',page:0};
 const $=id=>document.getElementById(id),tip=$('tip');
-const AMB=['Inventory Accuracy','DQ Issues Resolved'];const status=(n)=>AMB.includes(n)?'#D97706':'#DC2626';
-function tipOn(e,t){tip.textContent=t;tip.style.opacity=1;tip.style.left=e.clientX+12+'px';tip.style.top=e.clientY+12+'px'}
+const tipOn=(e,t)=>{tip.innerHTML=t;tip.style.opacity=1;tip.style.left=e.clientX+14+'px';tip.style.top=e.clientY+14+'px'};
 const tipOff=()=>tip.style.opacity=0;
-function filt(){return D.filter(r=>(st.ds==='All'||r.ds===st.ds)&&(st.sev==='All'||r.sev===st.sev)&&(!st.dim||r.dim===st.dim))}
+const F=()=>D.filter(r=>(st.ds==='All'||r.ds===st.ds)&&(st.dim==='All'||r.dim===st.dim)&&(st.sev==='All'||r.sev===st.sev));
+function resetF(){st.ds=st.dim=st.sev='All';render()}
+function setF(k,v){st[k]=st[k]===v?'All':v;render()}
 function slicers(){
-  const mk=(el,opts,key)=>{el.innerHTML='';opts.forEach(([v,n])=>{const b=document.createElement('button');b.className=st[key]===v?'on':'';b.innerHTML=v+'<span>'+n+'</span>';b.onclick=()=>{st[key]=v;st.dim=null;render()};el.appendChild(b)})};
-  mk($('slicer'),[['All',D.length],...DS.map(d=>[d,D.filter(r=>r.ds===d).length])],'ds');
-  mk($('sev'),[['All',D.length],['High',D.filter(r=>r.sev==='High').length],['Medium',D.filter(r=>r.sev==='Medium').length]],'sev');
+  const mk=(l,k,o)=>`<div class="dd"><label>${l}</label><select onchange="st.${k}=this.value;render()">${['All',...o].map(x=>`<option ${st[k]===x?'selected':''}>${x}</option>`).join('')}</select></div>`;
+  document.querySelectorAll('[data-slicers]').forEach(e=>e.innerHTML=mk('Dataset','ds',DS)+mk('Dimension','dim',DIMS)+mk('Severity','sev',['High','Medium']));
+  $('f1').textContent=st.ds;$('f2').textContent=st.dim;$('f3').textContent=st.sev;
 }
-function kpis(){
-  const avg=Math.round(KPI.reduce((a,k)=>a+k[1],0)/KPI.length);
-  const f=filt(),hi=f.filter(r=>r.sev==='High').length;
-  const cards=[['c1',avg+'%','Average of 10 KPIs, target 98%+','Overall data quality'],['c2',hi,'In current selection','High severity findings'],['c3','0 of 10','8 red, 2 amber','KPIs meeting target'],['c4','70%','Target 95%','Issues resolved within SLA']];
-  $('kpis').innerHTML=cards.map((c,i)=>`<div class="card kpi ${c[0]}" style="animation-delay:${i*.07}s"><h3>${c[3]}</h3><div class="v" data-v="${c[1]}">${c[1]}</div><div class="n">${c[2]}</div></div>`).join('');
+function cards(){
+  const f=F(),hi=f.filter(r=>r.sev==='High').length,me=f.length-hi,avg=Math.round(KPI.reduce((a,k)=>a+k[1],0)/KPI.length);
+  const c=[['Overall data quality score',avg+'%','<span class="bad">&#9660; 17 pts below 98% target</span>'],['Total findings',f.length,`<span>${st.ds==='All'&&st.dim==='All'&&st.sev==='All'?'Across 6 dimensions':'Current selection'}</span>`],['High severity',hi,'<span class="bad">Critical impact</span>'],['Medium severity',me,'<span class="warn">Moderate impact</span>'],['KPIs meeting target','0 of 10','<span class="bad">8 red, 2 amber</span>']];
+  $('cards').innerHTML=c.map(x=>`<div class="vis card"><div class="lbl">${x[0]}</div><div class="val">${x[1]}</div><div class="sub">${x[2]}</div></div>`).join('');
 }
 function bullet(){
-  const W=560,rh=34,H=KPI.length*rh+24,L=150;
+  const W=560,rh=30,L=150,H=KPI.length*rh+22,bw=W-L-20;
   let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
-  [0,25,50,75,100].forEach(p=>{const x=L+(W-L-20)*p/100;s+=`<line x1="${x}" x2="${x}" y1="0" y2="${H-20}" stroke="#E2E8F0"/><text x="${x}" y="${H-6}" font-size="10" fill="#94A3B8" text-anchor="middle">${p}%</text>`});
-  KPI.forEach(([n,c,t],i)=>{const y=i*rh+6,bw=W-L-20;
-    s+=`<text x="0" y="${y+14}" font-size="11.5" fill="#334155" font-weight="600">${n}</text>`;
-    s+=`<rect x="${L}" y="${y}" width="${bw}" height="18" rx="4" fill="#F1F5F9"/>`;
-    s+=`<rect class="bar" x="${L}" y="${y}" width="0" height="18" rx="4" fill="${status(n)}" data-w="${bw*c/100}" onmousemove="tipOn(event,'${n}: ${c}% (target ${t}%)')" onmouseleave="tipOff()"/>`;
-    s+=`<rect x="${L+bw*t/100-2}" y="${y-3}" width="3" height="24" fill="#0F172A"/>`;
-    s+=`<text x="${L+bw*c/100-6}" y="${y+13}" font-size="11" fill="#fff" font-weight="700" text-anchor="end">${c}%</text>`});
+  [0,20,40,60,80,100].forEach(p=>{const x=L+bw*p/100;s+=`<line x1="${x}" x2="${x}" y1="0" y2="${H-18}" stroke="#EDEBE9"/><text x="${x}" y="${H-5}" font-size="10" fill="#605E5C" text-anchor="middle">${p}</text>`});
+  KPI.forEach(([n,c,t,s2],i)=>{const y=i*rh+4;
+    s+=`<text x="0" y="${y+14}" font-size="12" fill="#252423">${n}</text><rect x="${L}" y="${y}" width="${bw*t/100}" height="20" fill="#E8E6E3"/>`;
+    s+=`<rect class="bar" x="${L}" y="${y+3}" width="0" height="14" fill="${C[s2]}" data-w="${bw*c/100}" onmousemove="tipOn(event,'<b>${n}</b><br>Current: ${c}%<br>Target: ${t}%<br>Gap: ${t-c} pts')" onmouseleave="tipOff()"/>`;
+    s+=`<rect x="${L+bw*t/100-1.5}" y="${y-2}" width="3" height="24" fill="#252423"/>`;
+    s+=`<text x="${L+bw*c/100+6}" y="${y+14}" font-size="11" fill="#252423" font-weight="600" class="lab" opacity="0">${c}</text>`});
   $('bullet').innerHTML=s+'</svg>';
-  requestAnimationFrame(()=>document.querySelectorAll('.bar').forEach((b,i)=>{b.style.transition='width .9s cubic-bezier(.2,.7,.2,1) '+i*.05+'s';b.setAttribute('width',b.dataset.w)}));
+  requestAnimationFrame(()=>{document.querySelectorAll('.bar').forEach((b,i)=>{b.style.transition='width .8s cubic-bezier(.2,.7,.2,1) '+i*.04+'s';b.setAttribute('width',b.dataset.w)});setTimeout(()=>document.querySelectorAll('.lab').forEach(l=>{l.style.transition='opacity .4s';l.setAttribute('opacity',1)}),700)});
 }
-function dims(){
-  const W=520,rh=44,L=100,H=DIMS.length*rh+10,f=D.filter(r=>(st.ds==='All'||r.ds===st.ds)&&(st.sev==='All'||r.sev===st.sev));
-  const max=Math.max(1,...DIMS.map(d=>f.filter(r=>r.dim===d).length));
+function gauge(){
+  const avg=Math.round(KPI.reduce((a,k)=>a+k[1],0)/KPI.length),t=98,cx=130,cy=130,r=100;
+  const pt=(p,rr)=>{const a=Math.PI*(1-p/100);return[cx+rr*Math.cos(a),cy-rr*Math.sin(a)]};
+  const arc=(a,b,col,w)=>{const [x1,y1]=pt(a,r),[x2,y2]=pt(b,r);return `<path d="M${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2}" stroke="${col}" stroke-width="${w}" fill="none"/>`};
+  const [tx1,ty1]=pt(t,r-18),[tx2,ty2]=pt(t,r+18);
+  $('gauge').innerHTML=`<svg viewBox="0 0 260 170" width="100%">${arc(0,100,'#E8E6E3',22)}${arc(0,avg,'#FD625E',22)}<line x1="${tx1}" y1="${ty1}" x2="${tx2}" y2="${ty2}" stroke="#252423" stroke-width="3"/><text x="${cx}" y="${cy-8}" text-anchor="middle" font-size="34" font-weight="600" fill="#252423">${avg}%</text><text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="11" fill="#605E5C">Average of 10 KPIs</text><text x="${cx-r}" y="${cy+30}" text-anchor="middle" font-size="10" fill="#605E5C">0</text><text x="${cx+r}" y="${cy+30}" text-anchor="middle" font-size="10" fill="#605E5C">100</text><text x="${cx+r}" y="${cy-34}" text-anchor="end" font-size="10" fill="#252423">Target ${t}</text></svg>`;
+}
+function donut(){
+  const f=F(),h=f.filter(r=>r.sev==='High').length,m=f.length-h,tot=f.length||1,R=60,cx=90,cy=90,cir=2*Math.PI*R;
+  const seg=(v,off,col,l)=>`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${col}" stroke-width="26" stroke-dasharray="${cir*v/tot} ${cir}" stroke-dashoffset="${-cir*off/tot}" transform="rotate(-90 ${cx} ${cy})" style="cursor:pointer" onclick="setF('sev','${l}')" onmousemove="tipOn(event,'<b>${l}</b><br>${v} findings (${Math.round(100*v/tot)}%)')" onmouseleave="tipOff()"/>`;
+  $('donut').innerHTML=`<svg viewBox="0 0 280 180" width="100%">${seg(h,0,C.High,'High')}${seg(m,h,C.Medium,'Medium')}<text x="${cx}" y="${cy+6}" text-anchor="middle" font-size="22" font-weight="600">${f.length}</text><g font-size="12"><rect x="185" y="62" width="10" height="10" fill="${C.High}"/><text x="201" y="71">High ${h}</text><rect x="185" y="86" width="10" height="10" fill="${C.Medium}"/><text x="201" y="95">Medium ${m}</text></g></svg>`;
+}
+function dims(id='dims'){
+  const f=D.filter(r=>(st.ds==='All'||r.ds===st.ds)&&(st.sev==='All'||r.sev===st.sev)),W=560,rh=40,L=100,H=DIMS.length*rh+6,max=Math.max(1,...DIMS.map(d=>f.filter(r=>r.dim===d).length)),u=(W-L-40)/max;
   let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
-  DIMS.forEach((d,i)=>{const y=i*rh+8,h=f.filter(r=>r.dim===d&&r.sev==='High').length,m=f.filter(r=>r.dim===d&&r.sev==='Medium').length,u=(W-L-40)/max;
-    s+=`<text x="0" y="${y+17}" font-size="12" fill="#334155" font-weight="600" style="cursor:pointer" onclick="st.dim=st.dim==='${d}'?null:'${d}';render()">${d}</text>`;
-    s+=`<rect x="${L}" y="${y}" width="${h*u}" height="26" rx="4" fill="#DC2626" opacity="${st.dim&&st.dim!==d?.35:1}" onmousemove="tipOn(event,'${d}: ${h} High')" onmouseleave="tipOff()"/>`;
-    s+=`<rect x="${L+h*u}" y="${y}" width="${m*u}" height="26" rx="4" fill="#F59E0B" opacity="${st.dim&&st.dim!==d?.35:1}" onmousemove="tipOn(event,'${d}: ${m} Medium')" onmouseleave="tipOff()"/>`;
-    s+=`<text x="${L+(h+m)*u+8}" y="${y+18}" font-size="12" font-weight="700" fill="#0F172A">${h+m}</text>`});
-  $('dims').innerHTML=s+'</svg>';
+  DIMS.forEach((d,i)=>{const y=i*rh+6,h=f.filter(r=>r.dim===d&&r.sev==='High').length,m=f.filter(r=>r.dim===d&&r.sev==='Medium').length,o=st.dim!=='All'&&st.dim!==d?.35:1;
+    s+=`<text x="0" y="${y+19}" font-size="12">${d}</text><g style="cursor:pointer" opacity="${o}" onclick="setF('dim','${d}')"><rect x="${L}" y="${y}" width="${h*u}" height="26" fill="${C.High}" onmousemove="tipOn(event,'<b>${d}</b><br>High: ${h}')" onmouseleave="tipOff()"/><rect x="${L+h*u}" y="${y}" width="${m*u}" height="26" fill="${C.Medium}" onmousemove="tipOn(event,'<b>${d}</b><br>Medium: ${m}')" onmouseleave="tipOff()"/></g><text x="${L+(h+m)*u+8}" y="${y+18}" font-size="12" font-weight="600">${h+m||''}</text>`});
+  $(id).innerHTML=s+'</svg>';
+}
+function dsbar(id='dsbar'){
+  const f=D.filter(r=>(st.dim==='All'||r.dim===st.dim)&&(st.sev==='All'||r.sev===st.sev)),W=520,rh=40,L=120,H=DS.length*rh+6,max=Math.max(1,...DS.map(d=>f.filter(r=>r.ds===d).length)),u=(W-L-40)/max;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+  DS.forEach((d,i)=>{const y=i*rh+6,n=f.filter(r=>r.ds===d).length,o=st.ds!=='All'&&st.ds!==d?.35:1;
+    s+=`<text x="0" y="${y+19}" font-size="12">${d}</text><rect x="${L}" y="${y}" width="${n*u}" height="26" fill="${C.navy}" opacity="${o}" style="cursor:pointer" onclick="setF('ds','${d}')" onmousemove="tipOn(event,'<b>${d}</b><br>${n} findings')" onmouseleave="tipOff()"/><text x="${L+n*u+8}" y="${y+18}" font-size="12" font-weight="600">${n||''}</text>`});
+  $(id).innerHTML=s+'</svg>';
 }
 function heat(){
-  const cw=64,ch=34,L=120,T=36,W=L+DIMS.length*cw+4,H=T+DS.length*ch+4;
+  const cw=120,ch=40,L=150,T=34,W=L+DIMS.length*cw,H=T+DS.length*ch+4,f=D.filter(r=>st.sev==='All'||r.sev===st.sev);
   let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
-  DIMS.forEach((d,i)=>s+=`<text x="${L+i*cw+cw/2}" y="22" font-size="10" fill="#64748B" text-anchor="middle" font-weight="600">${({Accuracy:'Accuracy',Completeness:'Complete',Consistency:'Consistent',Validity:'Validity',Uniqueness:'Unique',Timeliness:'Timely'})[d]}</text>`);
-  DS.forEach((ds,r)=>{s+=`<text x="0" y="${T+r*ch+21}" font-size="11.5" fill="#334155" font-weight="600">${ds}</text>`;
-    DIMS.forEach((d,c)=>{const n=D.filter(x=>x.ds===ds&&x.dim===d).length,a=n?Math.min(1,.2+n*.2):0;
-      const on=st.ds==='All'||st.ds===ds,sel=st.dim===d&&(st.ds===ds||st.ds==='All');
-      s+=`<rect x="${L+c*cw+2}" y="${T+r*ch+2}" width="${cw-4}" height="${ch-4}" rx="5" fill="${n?`rgba(6,182,212,${a})`:'#F1F5F9'}" stroke="${sel?'#0F172A':'none'}" stroke-width="2" opacity="${on?1:.35}" style="cursor:pointer" onclick="st.ds='${ds}';st.dim='${d}';render()" onmousemove="tipOn(event,'${ds} / ${d}: ${n}')" onmouseleave="tipOff()"/><text x="${L+c*cw+cw/2}" y="${T+r*ch+23}" font-size="12" font-weight="700" fill="${a>.6?'#fff':'#334155'}" text-anchor="middle" pointer-events="none">${n||''}</text>`})});
+  DIMS.forEach((d,i)=>s+=`<text x="${L+i*cw+cw/2}" y="22" font-size="12" font-weight="600" text-anchor="middle">${d}</text>`);
+  DS.forEach((ds,r)=>{s+=`<text x="0" y="${T+r*ch+24}" font-size="12" font-weight="600">${ds}</text>`;
+    DIMS.forEach((d,c)=>{const n=f.filter(x=>x.ds===ds&&x.dim===d).length,a=n?Math.min(1,.18+n*.22):0,sel=(st.ds===ds||st.ds==='All')&&(st.dim===d||st.dim==='All'),
+      fill=n?`rgba(253,98,94,${a})`:'#FAF9F8';
+      s+=`<rect x="${L+c*cw}" y="${T+r*ch}" width="${cw}" height="${ch}" fill="${fill}" stroke="#fff" stroke-width="2" opacity="${sel?1:.35}" style="cursor:pointer" onclick="st.ds='${ds}';st.dim='${d}';render()" onmousemove="tipOn(event,'<b>${ds} / ${d}</b><br>${n} findings')" onmouseleave="tipOff()"/><text x="${L+c*cw+cw/2}" y="${T+r*ch+25}" font-size="13" font-weight="600" fill="#252423" text-anchor="middle" pointer-events="none">${n||''}</text>`})});
   $('heat').innerHTML=s+'</svg>';
 }
-function rows(){$('rows').innerHTML=filt().map(r=>`<tr><td>${r.ds}</td><td>${r.dim}</td><td>${r.issue}</td><td><span class="pill ${r.sev}">${r.sev}</span></td></tr>`).join('')||'<tr><td colspan="4">No findings for this selection.</td></tr>'}
+function rows(){$('rows').innerHTML=F().map(r=>`<tr><td>${r.ds}</td><td>${r.dim}</td><td>${r.issue}</td><td><span class="dot" style="background:${C[r.sev]}"></span>${r.sev}</td></tr>`).join('')||'<tr><td colspan="4">No findings for this selection.</td></tr>'}
 function gantt(){
-  const W=900,L=150,rh=32,H=PH.length*rh+28,u=(W-L-20)/16,cols=['#06B6D4','#3B82F6','#8B5CF6','#06B6D4','#3B82F6','#8B5CF6'];
+  const W=1000,L=170,rh=34,H=PLAN.length*rh+26,u=(W-L-20)/16,cols=['#01B8AA','#374649','#FD625E','#F2C811','#8AD4EB','#A66999'];
   let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
-  for(let w=0;w<=16;w+=2){const x=L+w*u;s+=`<line x1="${x}" x2="${x}" y1="0" y2="${H-20}" stroke="#E2E8F0"/><text x="${x}" y="${H-6}" font-size="10" fill="#94A3B8" text-anchor="middle">W${w}</text>`}
-  PH.forEach(([n,a,b],i)=>{const y=i*rh+6;s+=`<text x="0" y="${y+16}" font-size="12" fill="#334155" font-weight="600">${i+1}. ${n}</text><rect x="${L+(a-1)*u}" y="${y}" width="${(b-a+1)*u}" height="22" rx="6" fill="${cols[i]}" onmousemove="tipOn(event,'${n}: weeks ${a}-${i===5?'ongoing':b}')" onmouseleave="tipOff()"/>`});
+  for(let w=0;w<=16;w+=2){const x=L+w*u;s+=`<line x1="${x}" x2="${x}" y1="0" y2="${H-20}" stroke="#EDEBE9"/><text x="${x}" y="${H-6}" font-size="10" fill="#605E5C" text-anchor="middle">Week ${w}</text>`}
+  PLAN.forEach(([n,,o,a,b],i)=>{const y=i*rh+6;s+=`<text x="0" y="${y+17}" font-size="12">${i+1}. ${n}</text><rect x="${L+(a-1)*u}" y="${y}" width="${(b-a+1)*u}" height="22" fill="${cols[i]}" onmousemove="tipOn(event,'<b>${n}</b><br>${o}<br>Weeks ${a} to ${i===5?'ongoing':b}')" onmouseleave="tipOff()"/>`});
   $('gantt').innerHTML=s+'</svg>';
+  $('plan').innerHTML=PLAN.map((p,i)=>`<tr><td>${i+1}. ${p[0]}</td><td>${p[1]}</td><td>${p[2]}</td><td>Weeks ${p[3]}${i===5?' onward':' to '+p[4]}</td></tr>`).join('');
 }
-function render(){slicers();kpis();dims();heat();rows()}
-slicers();kpis();bullet();dims();heat();rows();gantt();
+const TABS=['Overview','Quality Dimensions','Issue Detail','Improvement Plan'];
+function tabs(){$('tabs').innerHTML=TABS.map((t,i)=>`<button class="${st.page===i?'on':''}" onclick="st.page=${i};show()">${t}</button>`).join('')+`<div class="sp"></div><div class="z">Page ${st.page+1} of 4 &nbsp;|&nbsp; Fit to page</div>`}
+function show(){document.querySelectorAll('.page').forEach((p,i)=>p.classList.toggle('on',i===st.page));tabs()}
+function render(){slicers();cards();donut();dims();dims('dims0');dsbar();dsbar('dsbar0');heat();rows();show()}
+bullet();gauge();gantt();render();
 </script>
 </body>
 </html>
