@@ -20,8 +20,8 @@
     --card-bg-color: #ffffff;
 
     /* Fonts - Modern & Clean */
-    --font-heading: 'Poppins', sans-serif;
-    --font-body: 'Inter', sans-serif;
+    --font-heading: 'Sora', 'Poppins', sans-serif;
+    --font-body: 'Manrope', 'Inter', sans-serif;
 }
 
 /* --- 2. Base & Reset Styles --- */
@@ -928,7 +928,7 @@ nav ul li a:hover::after {
     letter-spacing: 0.3px;
     position: relative;
     overflow: hidden;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body);
     text-transform: none;
     white-space: nowrap;
 }
@@ -1365,3 +1365,50 @@ nav ul li a.active { color: var(--accent-color); }
 }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 .project-chips{margin-bottom:22px}.project-chips + .project-buttons .btn{margin-top:0}
+
+/* --- 11. Motion and style refresh --- */
+#hero-particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+header .container { position: relative; z-index: 1; }
+header h1 {
+    background: linear-gradient(100deg, #ffffff 0%, #a5f3fc 35%, #c4b5fd 65%, #ffffff 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: fadeInDown 1s ease-out, nameShine 8s ease-in-out 1.2s infinite;
+    text-shadow: none; filter: drop-shadow(0 4px 14px rgba(0,0,0,.35));
+}
+@keyframes nameShine { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.social-links a:hover { filter: drop-shadow(0 0 12px rgba(6,182,212,.9)); }
+
+section h2::after, .section h2::after { transform-origin: center; animation: lineGrow 1s ease-out both; }
+@keyframes lineGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.profile-photo { animation: photoFloat 6s ease-in-out infinite; }
+@keyframes photoFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+.credential-badges .badge { opacity: 0; animation: badgePop .7s cubic-bezier(.34,1.56,.64,1) .6s forwards; }
+@keyframes badgePop { from { opacity: 0; transform: scale(.7) translateY(10px); } to { opacity: 1; transform: none; } }
+
+.project-card { transform-style: preserve-3d; will-change: transform; }
+.project-card .project-media img, .project-card > img { transition: transform .8s ease, filter .6s ease; }
+.project-card::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(6,182,212,.16), transparent 45%);
+    transition: opacity .4s ease;
+}
+.project-card:hover::after { opacity: 1; }
+.project-buttons .btn { margin-top: 0; }
+.project-buttons { flex-wrap: wrap; }
+
+.skill-item { transition: transform .3s ease, box-shadow .3s ease; }
+.skill-item:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 8px 20px rgba(6,182,212,.35); }
+.skill-list li { transition: transform .25s ease, color .25s ease; }
+.skill-list li:hover { transform: translateX(6px); color: var(--accent-color); }
+
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+#cursor-glow { position: fixed; width: 320px; height: 320px; margin: -160px 0 0 -160px; border-radius: 50%; pointer-events: none; z-index: 1; opacity: 0;
+    background: radial-gradient(circle, rgba(6,182,212,.14), transparent 65%); transition: opacity .4s ease; }
+body.cursor-on #cursor-glow { opacity: 1; }
+@media (hover: none) { #cursor-glow { display: none; } }
+.project-buttons .btn{display:flex;align-items:center;justify-content:center;padding:12px 16px}
