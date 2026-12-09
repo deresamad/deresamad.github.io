@@ -115,3 +115,23 @@ window.addEventListener('scroll', function () {
         header.style.opacity = 1 - (scrolled / 500);
     }
 });
+
+// Scroll progress bar and active nav link while scrolling
+(function () {
+    const bar = document.createElement('div');
+    bar.id = 'scroll-progress';
+    document.body.appendChild(bar);
+    const links = document.querySelectorAll('nav ul li a');
+    function update() {
+        const h = document.documentElement;
+        const max = h.scrollHeight - h.clientHeight;
+        bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+        let current = '';
+        document.querySelectorAll('section[id]').forEach(sec => {
+            if (sec.getBoundingClientRect().top < window.innerHeight * 0.4) current = sec.id;
+        });
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+})();
