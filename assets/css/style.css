@@ -1364,3 +1364,4 @@ nav ul li a.active { color: var(--accent-color); }
     .projects-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+.project-chips{margin-bottom:22px}.project-chips + .project-buttons .btn{margin-top:0}
